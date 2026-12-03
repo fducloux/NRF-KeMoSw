@@ -240,6 +240,7 @@ function render() {
         '<div class="row"><div class="grow"><span class="grip" title="Drag to change the order">&#8942;&#8942;</span><span class="num"></span><span class="name"></span> <span class="badge hidden">in use</span> <span class="pos"></span></div><span class="chip"></span></div>' +
         '<div class="row" style="margin-top:10px"><label class="sw"><input type="checkbox" class="swap"> Swap Alt and Command (for a Mac)</label></div>' +
         '<div class="row" style="margin-top:6px"><label class="sw"><input type="checkbox" class="nos"> Keep awake (no-sleep)</label></div>' +
+        '<div class="row" style="margin-top:6px"><label class="sw"><input type="checkbox" class="rot"> In rotation (Ctrl+Alt+Left/Right/button; unchecked: only Ctrl+Alt+Number)</label></div>' +
         '<div class="row" style="margin-top:10px"><span class="grow">Mouse: space between reports</span><select class="mgap">' +
         '<option value="0">0 ms (fastest)</option><option value="8">8 ms (default)</option><option value="15">15 ms</option><option value="22">22 ms</option></select></div>' +
         '<div class="row" style="margin-top:6px"><label class="sw"><input type="checkbox" class="meven"> Mouse: even out big steps</label></div>' +
@@ -257,6 +258,7 @@ function render() {
       c.querySelector(".swap").onchange = (e) => send("swap " + (i + 1) + " " + (e.target.checked ? 1 : 0));
       c.querySelector(".mgap").onchange = (e) => send("mgap " + (i + 1) + " " + e.target.value);
       c.querySelector(".meven").onchange = (e) => send("meven " + (i + 1) + " " + (e.target.checked ? 1 : 0));
+      c.querySelector(".rot").onchange = (e) => send("rot " + (i + 1) + " " + (e.target.checked ? 1 : 0));
       c.querySelector(".nos").onchange = (e) => send("nosleep " + (i + 1) + " " + (e.target.checked ? 1 : 0));
       c.querySelector(".rename").onclick = () => {
         const n = prompt("Name for this computer (leave empty to use its own Bluetooth name)", state.h[i].n);
@@ -288,6 +290,7 @@ function render() {
     chip(c.querySelector(".chip"), h.on ? "connected" : h.known ? "paired, not connected" : "not paired", h.on ? "ok" : h.known ? "warn" : "bad");
     c.querySelector(".swap").checked = !!h.swap;
     c.querySelector(".nos").checked = !!h.nos;
+    c.querySelector(".rot").checked = !!h.rot;
     if (document.activeElement !== c.querySelector(".mgap")) c.querySelector(".mgap").value = String(h.g);
     c.querySelector(".meven").checked = !!h.e;
     c.querySelector(".use").disabled = isActive || !h.on;
